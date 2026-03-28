@@ -1,0 +1,6 @@
+cloak-state.json
+*.backup.json
+node_modules/
+PLAN.md
+process-cloak-mac.sh
+INSTRUCCIONES-MACOS.txt

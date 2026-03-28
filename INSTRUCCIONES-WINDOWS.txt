@@ -1,0 +1,196 @@
+process-cloak - Instrucciones para Windows
+===========================================
+
+Herramienta defensiva de ciberseguridad que cambia el nombre de los
+procesos en ejecución para dificultar su detección por software de
+escaneo de procesos.
+
+
+Qué hace
+--------
+
+Escanea los procesos activos del sistema, los cruza con una base de
+datos de 165 aplicaciones conocidas (navegadores, editores, mensajería,
+etc.) y permite camuflarlos con nombres que parecen servicios del
+sistema (svchost, RuntimeBroker, SearchProtocol, etc.).
+
+Un escáner que busque "chrome.exe" o "notepad++.exe" no encontrará nada.
+
+
+Requisitos
+----------
+
+  - Windows 10 o Windows 11
+  - PowerShell 5.1 o superior (incluido en Windows)
+  - No requiere instalación de software adicional
+
+
+Ficheros necesarios
+-------------------
+
+Todos deben estar en la misma carpeta:
+
+  - process-cloak.ps1   Script principal
+  - apps-db.json        Base de datos de aplicaciones (17 categorías)
+  - fake-names.json     Nombres falsos realistas por sistema operativo
+
+
+Cómo usar
+---------
+
+1. Abrir PowerShell (clic derecho en el menú Inicio > Terminal)
+
+2. Navegar a la carpeta del script:
+
+     cd C:\ruta\a\process-cloak
+
+3. Ejecutar:
+
+     powershell -ExecutionPolicy Bypass -File .\process-cloak.ps1
+
+Se abrirá un menú con 5 opciones:
+
+  [1] Escanear y camuflar procesos expuestos
+      Escanea los procesos activos, muestra cuáles son detectables
+      por un escáner y ofrece camuflarlos (todos o selección).
+
+  [2] Restaurar procesos camuflados
+      Cuando termines tu sesión, ejecuta esta opción para devolver
+      los procesos a su nombre original y borrar las copias.
+
+  [3] Lanzar aplicación camuflada (catálogo)
+      Si la aplicación no está abierta, puedes lanzarla directamente
+      con un nombre camuflado desde el catálogo de 17 categorías.
+
+  [4] Ver estado actual
+      Muestra qué procesos están camuflados en este momento.
+
+  [5] Verificar exposición
+      Analiza qué vería un escáner en tu sistema ahora mismo.
+
+
+Cómo funciona el camuflaje (detalle técnico)
+---------------------------------------------
+
+Para cada proceso detectado:
+
+  1. Localiza el ejecutable real (.exe) del programa
+  2. Copia el .exe a %USERPROFILE%\.process-cloak\ con un nombre falso
+     (ej: chrome.exe -> RuntimeBroker_a3f2.exe)
+  3. Cierra el proceso original
+  4. Lanza la copia
+
+Windows muestra en el Administrador de tareas, tasklist y Get-Process
+el nombre del fichero .exe que se ejecutó. Si el fichero se llama
+RuntimeBroker_a3f2.exe, eso es lo que ve cualquier escáner.
+
+
+Aplicaciones de Microsoft Store (UWP)
+--------------------------------------
+
+Las aplicaciones instaladas desde Microsoft Store (conocidas como UWP
+o apps de la Tienda) NO se pueden camuflar. Esto incluye:
+
+  - Bloc de notas (Notepad) en Windows 11
+  - Calculadora
+  - Correo y Calendario
+  - Fotos
+  - Cualquier app instalada desde Microsoft Store
+
+Por qué no se pueden camuflar:
+
+  Las apps UWP ejecutan dentro de un sandbox protegido por Windows.
+  Su ejecutable está en C:\Program Files\WindowsApps\, una carpeta
+  con permisos restringidos que no permite copiar los ficheros.
+  Además, al copiar el .exe e intentar lanzarlo, Windows redirige
+  la ejecución a la versión de la Store y el proceso sigue
+  apareciendo con su nombre original.
+
+Solución: descargar e instalar la versión .exe clásica del programa
+desde su página web oficial. Por ejemplo:
+
+  - Notepad++: https://notepad-plus-plus.org/downloads/
+  - Firefox:   https://www.mozilla.org/firefox/
+  - Chrome:    https://www.google.com/chrome/
+  - Teams:     https://www.microsoft.com/teams/download
+  - Telegram:  https://desktop.telegram.org/
+
+El script detecta automáticamente las apps UWP y muestra la etiqueta
+[UWP - no camuflable] junto al nombre del proceso.
+
+
+Procesos del sistema (blacklist)
+---------------------------------
+
+Los siguientes procesos nunca se intentan camuflar porque son críticos
+para el funcionamiento de Windows:
+
+  explorer, System, svchost, csrss, wininit, winlogon, lsass,
+  services, smss, dwm, conhost, cmd, powershell, taskmgr,
+  RuntimeBroker, dllhost, SearchIndexer, WmiPrvSE, spoolsv,
+  MsMpEng (Windows Defender), NisSrv, entre otros.
+
+
+Ejemplo de uso
+--------------
+
+  1. Abrir Chrome, Notepad++ y Slack
+  2. Ejecutar el script desde PowerShell
+  3. Opción 1: escanear
+  4. El script detecta:
+       chrome           (Navegadores web)
+       notepad++        (Procesadores de texto)
+       slack            (Herramientas de conversación)
+  5. Seleccionar "Camuflar TODOS"
+  6. Resultado:
+       chrome.exe       -> RuntimeBroker_a3f2.exe    [OK]
+       notepad++.exe    -> SearchProtocol_7c1e.exe   [OK]
+       slack.exe        -> WmiPrvSE_b4d9.exe         [OK]
+  7. Verificar en el Administrador de tareas: chrome no aparece
+  8. Al terminar: ejecutar de nuevo y seleccionar "Restaurar"
+
+
+Verificación
+------------
+
+Para comprobar que el camuflaje funciona, abrir PowerShell y ejecutar:
+
+    Get-Process | Where-Object { $_.Name -ieq "chrome" }
+
+Si el camuflaje está activo, no devolverá nada. En cambio:
+
+    Get-Process | Where-Object { $_.Name -like "RuntimeBroker_*" }
+
+Mostrará el proceso camuflado.
+
+También puede usarse tasklist:
+
+    tasklist /fi "imagename eq chrome.exe"
+
+Que devolverá "No hay tareas ejecutándose" si el camuflaje está activo.
+
+
+Dónde se guardan los datos
+--------------------------
+
+  %USERPROFILE%\.process-cloak\
+    <nombre_falso>.exe      Copias de los ejecutables camuflados
+    cloak-state.json        Estado actual de los procesos camuflados
+
+Al restaurar, las copias se eliminan automáticamente.
+
+
+Desinstalación
+--------------
+
+  1. Ejecutar el script y restaurar todos los procesos
+  2. Borrar la carpeta del proyecto
+  3. Borrar %USERPROFILE%\.process-cloak\
+
+
+Nota sobre permisos
+-------------------
+
+El script no requiere permisos de administrador para la mayoría de
+aplicaciones. Solo necesitaría permisos elevados si se intenta
+camuflar un proceso que ejecuta como SYSTEM o como otro usuario.

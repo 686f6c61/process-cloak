@@ -1,0 +1,1698 @@
+[
+    {
+        "idCategory": 1,
+        "categoryName": "Procesadores de texto",
+        "programs": [
+            {
+                "programName": "Gedit",
+                "win32": [],
+                "darwin": [],
+                "linux": [
+                    "gedit"
+                ]
+            },
+            {
+                "programName": "Kate",
+                "win32": [],
+                "darwin": [],
+                "linux": [
+                    "kate"
+                ]
+            },
+            {
+                "programName": "KWrite",
+                "win32": [],
+                "darwin": [],
+                "linux": [
+                    "kwrite"
+                ]
+            },
+            {
+                "programName": "Microsoft OneNote",
+                "win32": [
+                    "ONENOTE.EXE"
+                ],
+                "darwin": [
+                    "Microsoft OneNote"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "Microsoft Word",
+                "win32": [
+                    "WINWORD.EXE",
+                    "WINWORDC.EXE"
+                ],
+                "darwin": [
+                    "Microsoft Word"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "Notas",
+                "win32": [
+                    "StikyNot.exe"
+                ],
+                "darwin": [
+                    "Notas",
+                    "Notas Adhesivas",
+                    "Notes",
+                    "Stickies"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "Notepad / Bloc notas",
+                "win32": [
+                    "notepad.exe",
+                    "wordpad.exe"
+                ],
+                "darwin": [
+                    "TextEdit"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "Notepad++",
+                "win32": [
+                    "notepad++.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "Pages",
+                "win32": [],
+                "darwin": [
+                    "Pages"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "Scribus",
+                "win32": [
+                    "Scribus.exe"
+                ],
+                "darwin": [
+                    "Scribus"
+                ],
+                "linux": [
+                    "scribus"
+                ]
+            }
+        ]
+    },
+    {
+        "idCategory": 2,
+        "categoryName": "Lectores de PDF",
+        "programs": [
+            {
+                "programName": "Acrobat",
+                "win32": [
+                    "AcroRd32.exe",
+                    "Acrobat.exe"
+                ],
+                "darwin": [
+                    "Acrobat Reader",
+                    "Acrobat Pro DC",
+                    "Adobe Acrobat Reader DC",
+                    "Adobe Reader",
+                    "Adobe Acrobat",
+                    "Acrobat Pro",
+                    "Acrobat"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "Anteprima",
+                "win32": [],
+                "darwin": [
+                    "Anteprima"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "Evince",
+                "win32": [],
+                "darwin": [],
+                "linux": [
+                    "evince"
+                ]
+            },
+            {
+                "programName": "Foxit PhantomPDF",
+                "win32": [
+                    "FoxitPhantomPDF.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "Foxit Reader",
+                "win32": [
+                    "FoxitReader.exe",
+                    "Foxit Reader.exe",
+                    "FoxitPDFReader.exe"
+                ],
+                "darwin": [
+                    "Foxit Reader"
+                ],
+                "linux": [
+                    "FoxitReader"
+                ]
+            },
+            {
+                "programName": "Nitro PDF",
+                "win32": [
+                    "NitroPDF.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "Okular",
+                "win32": [
+                    "okular.exe"
+                ],
+                "darwin": [],
+                "linux": [
+                    "okular"
+                ]
+            },
+            {
+                "programName": "PDF Expert",
+                "win32": [],
+                "darwin": [
+                    "PDF Expert"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "PDF Plus",
+                "win32": [
+                    "PDFPlus.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "PDF Reader Pro Lite",
+                "win32": [],
+                "darwin": [
+                    "PDF Reader Pro Lite"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "PDF Vista",
+                "win32": [
+                    "pdfvista.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "PDF-XChange Editor",
+                "win32": [
+                    "PDFXEdit.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "PDF-XChange Viewer",
+                "win32": [
+                    "PDFXCview.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "Sumatra PDF",
+                "win32": [
+                    "SumatraPDF.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "Wondershare PDFelement",
+                "win32": [
+                    "PDFelement.exe"
+                ],
+                "darwin": [
+                    "Wondershare PDFelement"
+                ],
+                "linux": []
+            }
+        ]
+    },
+    {
+        "idCategory": 3,
+        "categoryName": "Hojas de calculo",
+        "programs": [
+            {
+                "programName": "Microsoft Excel",
+                "win32": [
+                    "EXCEL.EXE"
+                ],
+                "darwin": [
+                    "Microsoft Excel"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "Numbers",
+                "win32": [],
+                "darwin": [
+                    "Numbers"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "JASP",
+                "win32": [
+                    "jasp.exe"
+                ],
+                "darwin": [
+                    "jasp"
+                ],
+                "linux": [
+                    "jasp"
+                ]
+            }
+        ]
+    },
+    {
+        "idCategory": 4,
+        "categoryName": "Clientes de correo",
+        "programs": [
+            {
+                "programName": "Airmail",
+                "win32": [],
+                "darwin": [
+                    "Airmail"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "Mail",
+                "win32": [
+                    "MailClient.exe"
+                ],
+                "darwin": [
+                    "Mail"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "Microsoft Outlook",
+                "win32": [
+                    "OUTLOOK.EXE"
+                ],
+                "darwin": [
+                    "Microsoft Outlook"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "Thunderbird",
+                "win32": [
+                    "thunderbird.exe"
+                ],
+                "darwin": [
+                    "Thunderbird"
+                ],
+                "linux": [
+                    "thunderbird"
+                ]
+            }
+        ]
+    },
+    {
+        "idCategory": 5,
+        "categoryName": "Navegadores web",
+        "programs": [
+            {
+                "programName": "Avast Secure Browser",
+                "win32": [
+                    "AvastBrowser.exe",
+                    "AvastUI.exe"
+                ],
+                "darwin": [
+                    "Avast Secure Browser"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "AVG Secure Browser",
+                "win32": [
+                    "AVGBrowser.exe"
+                ],
+                "darwin": [
+                    "AVGBrowser",
+                    "AVG Secure Browser"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "Brave Browser",
+                "win32": [
+                    "brave.exe"
+                ],
+                "darwin": [
+                    "Brave Browser"
+                ],
+                "linux": [
+                    "brave"
+                ]
+            },
+            {
+                "programName": "Browser",
+                "win32": [
+                    "browser.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "CCleaner Browser",
+                "win32": [
+                    "CCleanerBrowser.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "Comodo Dragon Browser",
+                "win32": [
+                    "dragon.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "Comodo IceDragon Browser",
+                "win32": [
+                    "icedragon.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "Google Chrome",
+                "win32": [
+                    "chrome.exe"
+                ],
+                "darwin": [
+                    "Google Chrome",
+                    "Google Chrome.app",
+                    "Google Chrome 2"
+                ],
+                "linux": [
+                    "chrome"
+                ]
+            },
+            {
+                "programName": "Internet Explorer",
+                "win32": [
+                    "iexplore.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "Maxthon Browser",
+                "win32": [
+                    "Maxthon.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "Microsoft Edge",
+                "win32": [
+                    "MicrosoftEdge.exe",
+                    "MicrosoftEdgeCP.exe",
+                    "msedge.exe"
+                ],
+                "darwin": [
+                    "Microsoft Edge"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "Mozilla Firefox",
+                "win32": [
+                    "firefox.exe"
+                ],
+                "darwin": [
+                    "Firefox",
+                    "Firefox 2"
+                ],
+                "linux": [
+                    "firefox-esr",
+                    "firefox"
+                ]
+            },
+            {
+                "programName": "Opera",
+                "win32": [
+                    "opera.exe"
+                ],
+                "darwin": [
+                    "Opera"
+                ],
+                "linux": [
+                    "opera"
+                ]
+            },
+            {
+                "programName": "Safari",
+                "win32": [
+                    "Safari.exe"
+                ],
+                "darwin": [
+                    "Safari",
+                    "Safari.app"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "Safe Exam Browser",
+                "win32": [
+                    "SafeExamBrowser.Client.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "SeaMonkey Browser",
+                "win32": [
+                    "seamonkey.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "Torch Browser",
+                "win32": [
+                    "torch.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "Vivaldi Browser",
+                "win32": [
+                    "vivaldi.exe"
+                ],
+                "darwin": [
+                    "Vivaldi"
+                ],
+                "linux": [
+                    "vivaldi-bin"
+                ]
+            }
+        ]
+    },
+    {
+        "idCategory": 6,
+        "categoryName": "Herramientas de conversacion",
+        "programs": [
+            {
+                "programName": "Adobe Connect",
+                "win32": [
+                    "connect.exe"
+                ],
+                "darwin": [
+                    "Adobe Connect"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "Discord",
+                "win32": [
+                    "Discord.exe"
+                ],
+                "darwin": [
+                    "Discord"
+                ],
+                "linux": [
+                    "Discord"
+                ]
+            },
+            {
+                "programName": "Messenger",
+                "win32": [
+                    "messenger.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "Microsoft Lync",
+                "win32": [
+                    "lync.exe"
+                ],
+                "darwin": [
+                    "Microsoft Lync"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "Microsoft Teams",
+                "win32": [
+                    "Teams.exe"
+                ],
+                "darwin": [
+                    "Microsoft Teams"
+                ],
+                "linux": [
+                    "teams"
+                ]
+            },
+            {
+                "programName": "Skype",
+                "win32": [
+                    "Skype.exe"
+                ],
+                "darwin": [
+                    "Skype"
+                ],
+                "linux": [
+                    "skypeforlinux"
+                ]
+            },
+            {
+                "programName": "Slack",
+                "win32": [
+                    "slack.exe"
+                ],
+                "darwin": [
+                    "Slack"
+                ],
+                "linux": [
+                    "slack"
+                ]
+            },
+            {
+                "programName": "Telegram",
+                "win32": [
+                    "Telegram.exe"
+                ],
+                "darwin": [
+                    "Telegram"
+                ],
+                "linux": [
+                    "telegram-deskto"
+                ]
+            },
+            {
+                "programName": "WhatsApp",
+                "win32": [
+                    "WhatsApp.exe",
+                    "whatsapp.exe"
+                ],
+                "darwin": [
+                    "WhatsApp"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "Zoiper5",
+                "win32": [
+                    "Zoiper5.exe"
+                ],
+                "darwin": [
+                    "Zoiper5"
+                ],
+                "linux": [
+                    "zoiper"
+                ]
+            },
+            {
+                "programName": "Zoom",
+                "win32": [
+                    "Zoom.exe"
+                ],
+                "darwin": [
+                    "zoom.us"
+                ],
+                "linux": [
+                    "zoom"
+                ]
+            }
+        ]
+    },
+    {
+        "idCategory": 7,
+        "categoryName": "Camaras virtuales",
+        "programs": [
+            {
+                "programName": "AlterCam",
+                "win32": [
+                    "AlterCam.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "Camera Helper Shell",
+                "win32": [
+                    "CameraHelperShell.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "CamMask",
+                "win32": [
+                    "CamMask.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "CamTwist",
+                "win32": [],
+                "darwin": [
+                    "CamTwist"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "Droid Cam",
+                "win32": [
+                    "DroidCamApp.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "Fake Webcam",
+                "win32": [
+                    "FakeWebcam.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "LiveCam",
+                "win32": [
+                    "LiveCam.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "Magic Camera",
+                "win32": [
+                    "MagicCamera.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "ManyCam",
+                "win32": [
+                    "ManyCam.exe"
+                ],
+                "darwin": [
+                    "ManyCam"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "Morecam",
+                "win32": [
+                    "Morecam.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "OBS",
+                "win32": [
+                    "obs64.exe"
+                ],
+                "darwin": [
+                    "OBS"
+                ],
+                "linux": [
+                    "obs"
+                ]
+            },
+            {
+                "programName": "Snap Camera",
+                "win32": [
+                    "Snap Camera.exe"
+                ],
+                "darwin": [
+                    "Snap Camera"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "SparkoCam",
+                "win32": [
+                    "SparkoCam.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "SplitCam",
+                "win32": [
+                    "splitcam.exe"
+                ],
+                "darwin": [
+                    "SplitCam"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "VCam",
+                "win32": [
+                    "VCamMain.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "WebcamMax",
+                "win32": [
+                    "WebcamMax.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "Webcamoid",
+                "win32": [
+                    "webcamoid.exe"
+                ],
+                "darwin": [
+                    "webcamoid"
+                ],
+                "linux": [
+                    "webcamoid"
+                ]
+            },
+            {
+                "programName": "XSplitVCam",
+                "win32": [
+                    "XSplitVCam.exe",
+                    "XSplit.Core.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "YouCam",
+                "win32": [
+                    "Youcam6_webcam_camera_video.exe",
+                    "YouCam8.exe",
+                    "YouCam9.exe",
+                    "YouCam.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            }
+        ]
+    },
+    {
+        "idCategory": 8,
+        "categoryName": "Exploradores de archivos",
+        "programs": [
+            {
+                "programName": "Clover Windows Explorer",
+                "win32": [
+                    "Clover.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "Dolphin",
+                "win32": [],
+                "darwin": [],
+                "linux": [
+                    "dolphin"
+                ]
+            },
+            {
+                "programName": "Explorador de Archivos",
+                "win32": [
+                    "explorer.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "Finder",
+                "win32": [],
+                "darwin": [
+                    "Finder"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "Folder Size Explorer",
+                "win32": [
+                    "FolderSize.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "Nautilus",
+                "win32": [],
+                "darwin": [],
+                "linux": [
+                    "nautilus"
+                ]
+            },
+            {
+                "programName": "Preview",
+                "win32": [],
+                "darwin": [
+                    "Preview"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "Vista Previa",
+                "win32": [],
+                "darwin": [
+                    "Vista Previa"
+                ],
+                "linux": []
+            }
+        ]
+    },
+    {
+        "idCategory": 9,
+        "categoryName": "Reproductores multimedia",
+        "programs": [
+            {
+                "programName": "AIMP",
+                "win32": [
+                    "AIMP.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "Audacity",
+                "win32": [
+                    "Audacity.exe"
+                ],
+                "darwin": [
+                    "Audacity"
+                ],
+                "linux": [
+                    "audacity"
+                ]
+            },
+            {
+                "programName": "iMusic",
+                "win32": [],
+                "darwin": [
+                    "Musica"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "iTunes",
+                "win32": [
+                    "iTunes.exe"
+                ],
+                "darwin": [
+                    "iTunes"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "Reproductor de Windows Media",
+                "win32": [
+                    "wmplayer.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "Rhythmbox",
+                "win32": [],
+                "darwin": [],
+                "linux": [
+                    "rhythmbox"
+                ]
+            },
+            {
+                "programName": "Spotify",
+                "win32": [
+                    "Spotify.exe"
+                ],
+                "darwin": [
+                    "Spotify"
+                ],
+                "linux": [
+                    "spotify"
+                ]
+            },
+            {
+                "programName": "VLC",
+                "win32": [
+                    "vlc.exe"
+                ],
+                "darwin": [
+                    "VLC"
+                ],
+                "linux": [
+                    "vlc"
+                ]
+            }
+        ]
+    },
+    {
+        "idCategory": 10,
+        "categoryName": "Diapositivas",
+        "programs": [
+            {
+                "programName": "Keynote",
+                "win32": [],
+                "darwin": [
+                    "Keynote"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "Microsoft PowerPoint",
+                "win32": [
+                    "POWERPNT.EXE"
+                ],
+                "darwin": [
+                    "Microsoft PowerPoint"
+                ],
+                "linux": []
+            }
+        ]
+    },
+    {
+        "idCategory": 11,
+        "categoryName": "Screenshots / Screen Recorder",
+        "programs": [
+            {
+                "programName": "Action! Screen Recorder",
+                "win32": [
+                    "Action.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "Apowersoft Screen Recorder",
+                "win32": [
+                    "Apowersoft Screen Recorder Pro 2.exe",
+                    "ApowerREC.exe"
+                ],
+                "darwin": [
+                    "Apowersoft Mac Screen Recorder"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "Bandicam",
+                "win32": [
+                    "bdcam.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "CamStudio",
+                "win32": [
+                    "Recorder.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "Camtasia",
+                "win32": [
+                    "CamtasiaStudio.exe"
+                ],
+                "darwin": [
+                    "Camtasia 2020"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "Captura de Imagen",
+                "win32": [],
+                "darwin": [
+                    "Captura de Imagen"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "Ezvid Screen Recorder",
+                "win32": [
+                    "ezvid.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "FonePaw Screen Recorder",
+                "win32": [
+                    "FonePaw Screen Recorder.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "Greenshot",
+                "win32": [
+                    "Greenshot.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "Gyazowin",
+                "win32": [
+                    "Gyazowin.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "GyStation",
+                "win32": [
+                    "GyStation.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "Icecream Screen Recorder",
+                "win32": [
+                    "recorder.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "LightShot",
+                "win32": [
+                    "Lightshot.exe"
+                ],
+                "darwin": [
+                    "Lightshot Screenshot"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "Linux ScreenShot",
+                "win32": [],
+                "darwin": [],
+                "linux": [
+                    "gnome-screensho",
+                    "spectacle"
+                ]
+            },
+            {
+                "programName": "Loom",
+                "win32": [
+                    "Loom.exe"
+                ],
+                "darwin": [
+                    "Loom"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "Monosnap Screen Recorder",
+                "win32": [
+                    "Monosnap.exe"
+                ],
+                "darwin": [
+                    "Monosnap"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "Movavi Screen Recorder",
+                "win32": [
+                    "ScreenRecorder.exe"
+                ],
+                "darwin": [
+                    "Movavi Screen Recorder 21"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "OBS",
+                "win32": [
+                    "obs64.exe"
+                ],
+                "darwin": [
+                    "OBS"
+                ],
+                "linux": [
+                    "obs"
+                ]
+            },
+            {
+                "programName": "Photo Booth",
+                "win32": [],
+                "darwin": [
+                    "Photo Booth"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "PicPick",
+                "win32": [
+                    "picpick.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "QuickTime Player",
+                "win32": [],
+                "darwin": [
+                    "QuickTime Player"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "Recortes",
+                "win32": [
+                    "SnippingTool.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "Screen Saver Engine",
+                "win32": [],
+                "darwin": [
+                    "ScreenSaverEngine"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "Screencast-O-Matic",
+                "win32": [
+                    "Screencast-O-Matic.exe"
+                ],
+                "darwin": [
+                    "Screencast-O-Matic"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "Screenpresso",
+                "win32": [
+                    "Screenpresso.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "ShareX",
+                "win32": [
+                    "ShareX.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "Snagit",
+                "win32": [
+                    "SnagitEditor.exe",
+                    "Snagit32.exe"
+                ],
+                "darwin": [
+                    "Snagit 2021",
+                    "Snagit 2020"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "TinyTake",
+                "win32": [
+                    "TinyTake by MangoApps.exe"
+                ],
+                "darwin": [
+                    "TinyTake"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "Wondershare Filmora",
+                "win32": [
+                    "Wondershare Filmora X.exe"
+                ],
+                "darwin": [
+                    "Wondershare Filmora9"
+                ],
+                "linux": []
+            }
+        ]
+    },
+    {
+        "idCategory": 12,
+        "categoryName": "Control Remoto",
+        "programs": [
+            {
+                "programName": "AnyDesk",
+                "win32": [
+                    "AnyDesk.exe",
+                    "AnyDesk (1).exe"
+                ],
+                "darwin": [
+                    "AnyDesk"
+                ],
+                "linux": [
+                    "anydesk"
+                ]
+            },
+            {
+                "programName": "Barrier",
+                "win32": [
+                    "barriers.exe",
+                    "barrierd.exe"
+                ],
+                "darwin": [
+                    "Barrier"
+                ],
+                "linux": [
+                    "barrier",
+                    "barrierc",
+                    "barriers"
+                ]
+            },
+            {
+                "programName": "macOS Screen Sharing",
+                "win32": [],
+                "darwin": [
+                    "ScreensharingAgent"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "Supremo Remote Control",
+                "win32": [
+                    "Supremo.exe"
+                ],
+                "darwin": [
+                    "Supremo"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "Synergy",
+                "win32": [],
+                "darwin": [
+                    "Synergy"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "TeamViewer",
+                "win32": [
+                    "TeamViewer.exe"
+                ],
+                "darwin": [
+                    "TeamViewer"
+                ],
+                "linux": [
+                    "TeamViewer",
+                    "teamviewerd"
+                ]
+            },
+            {
+                "programName": "Parsec",
+                "win32": [
+                    "parsecd.exe"
+                ],
+                "darwin": [
+                    "parsecd"
+                ],
+                "linux": [
+                    "parsecd"
+                ]
+            }
+        ]
+    },
+    {
+        "idCategory": 13,
+        "categoryName": "Pentesting",
+        "programs": [
+            {
+                "programName": "Burp Suite",
+                "win32": [
+                    "BurpSuiteCommunity.exe"
+                ],
+                "darwin": [
+                    "Burp Suite Community Edition",
+                    "Burp Suite Professional"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "OWASP ZAP",
+                "win32": [],
+                "darwin": [
+                    "ZAP"
+                ],
+                "linux": []
+            }
+        ]
+    },
+    {
+        "idCategory": 14,
+        "categoryName": "Editores de codigo",
+        "programs": [
+            {
+                "programName": "Android Studio",
+                "win32": [
+                    "studio64.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "Atom",
+                "win32": [
+                    "atom.exe"
+                ],
+                "darwin": [],
+                "linux": [
+                    "atom"
+                ]
+            },
+            {
+                "programName": "Eclipse IDE",
+                "win32": [
+                    "eclipse.exe"
+                ],
+                "darwin": [
+                    "Eclipse"
+                ],
+                "linux": [
+                    "eclipse"
+                ]
+            },
+            {
+                "programName": "MATLAB",
+                "win32": [
+                    "matlab.exe",
+                    "MATLABWindow.exe"
+                ],
+                "darwin": [
+                    "MATLAB"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "NetBeans",
+                "win32": [
+                    "netbeans64.exe"
+                ],
+                "darwin": [
+                    "NetBeans"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "PSeInt",
+                "win32": [
+                    "wxPSeInt.exe",
+                    "psterm.exe"
+                ],
+                "darwin": [
+                    "PSeInt"
+                ],
+                "linux": [
+                    "pseint"
+                ]
+            },
+            {
+                "programName": "PyCharm",
+                "win32": [
+                    "pycharm64.exe"
+                ],
+                "darwin": [
+                    "PyCharm"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "python",
+                "win32": [
+                    "pythonw.exe",
+                    "python.exe"
+                ],
+                "darwin": [
+                    "python"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "RStudio",
+                "win32": [
+                    "rstudio.exe"
+                ],
+                "darwin": [
+                    "RStudio"
+                ],
+                "linux": [
+                    "rstudio"
+                ]
+            },
+            {
+                "programName": "Sublime Text",
+                "win32": [
+                    "sublime_text.exe"
+                ],
+                "darwin": [
+                    "Sublime Text"
+                ],
+                "linux": [
+                    "sublime_text"
+                ]
+            },
+            {
+                "programName": "Visual Studio",
+                "win32": [
+                    "VsDebugConsole.exe",
+                    "devenv.exe"
+                ],
+                "darwin": [
+                    "Visual Studio"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "Visual Studio Code",
+                "win32": [
+                    "Code.exe",
+                    "code.exe"
+                ],
+                "darwin": [
+                    "Code",
+                    "Visual Studio Code"
+                ],
+                "linux": [
+                    "code"
+                ]
+            },
+            {
+                "programName": "WebStorm",
+                "win32": [
+                    "webstorm64.exe"
+                ],
+                "darwin": [
+                    "WebStorm"
+                ],
+                "linux": []
+            }
+        ]
+    },
+    {
+        "idCategory": 15,
+        "categoryName": "Maquinas virtuales",
+        "programs": [
+            {
+                "programName": "Parallels",
+                "win32": [],
+                "darwin": [
+                    "Parallels"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "VirtualBox",
+                "win32": [
+                    "VirtualBox.exe",
+                    "VirtualBoxVM.exe"
+                ],
+                "darwin": [
+                    "VirtualBox"
+                ],
+                "linux": [
+                    "VirtualBox"
+                ]
+            },
+            {
+                "programName": "VMware",
+                "win32": [
+                    "vmware.exe",
+                    "vmplayer.exe"
+                ],
+                "darwin": [
+                    "VMware Fusion"
+                ],
+                "linux": [
+                    "vmplayer"
+                ]
+            }
+        ]
+    },
+    {
+        "idCategory": 16,
+        "categoryName": "Clientes de bases de datos",
+        "programs": [
+            {
+                "programName": "Microsoft Access",
+                "win32": [
+                    "MSACCESS.EXE"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "DataGrip",
+                "win32": [
+                    "datagrip64.exe"
+                ],
+                "darwin": [
+                    "DataGrip"
+                ],
+                "linux": [
+                    "datagrip.sh"
+                ]
+            },
+            {
+                "programName": "HeidiSQL",
+                "win32": [
+                    "heidisql.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "MongoDB Compass",
+                "win32": [
+                    "MongoDBCompass.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "MySQLWorkbench",
+                "win32": [
+                    "MySQLWorkbench.exe"
+                ],
+                "darwin": [
+                    "MySQLWorkbench"
+                ],
+                "linux": [
+                    "mysql-workbench-bin"
+                ]
+            },
+            {
+                "programName": "Oracle SQL Developer",
+                "win32": [
+                    "sqldeveloper64W.exe"
+                ],
+                "darwin": [
+                    "Oracle SQL Developer"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "SQL Server Management Studio",
+                "win32": [
+                    "Ssms.exe"
+                ],
+                "darwin": [],
+                "linux": []
+            },
+            {
+                "programName": "TablePlus",
+                "win32": [
+                    "TablePlus.exe"
+                ],
+                "darwin": [
+                    "TablePlus"
+                ],
+                "linux": [
+                    "tableplus.sh",
+                    "tableplus"
+                ]
+            }
+        ]
+    },
+    {
+        "idCategory": 17,
+        "categoryName": "Ofimatica Open Source",
+        "programs": [
+            {
+                "programName": "LibreOffice",
+                "win32": [],
+                "darwin": [
+                    "LibreOffice"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "Ofimatica Open Source",
+                "win32": [],
+                "darwin": [],
+                "linux": [
+                    "soffice.bin",
+                    "soffice"
+                ]
+            },
+            {
+                "programName": "OpenOffice",
+                "win32": [
+                    "soffice.bin",
+                    "soffice.exe"
+                ],
+                "darwin": [
+                    "OpenOffice"
+                ],
+                "linux": []
+            },
+            {
+                "programName": "WPS Office",
+                "win32": [
+                    "wps.exe"
+                ],
+                "darwin": [],
+                "linux": [
+                    "wps",
+                    "wpsoffice"
+                ]
+            }
+        ]
+    }
+]
