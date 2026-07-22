@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>process-cloak — Camuflaje de procesos anti-escáner / Anti-scanner process cloaking</title>
+
+<!-- SEO -->
+<meta name="description" content="process-cloak renombra tus procesos para que parezcan servicios legítimos del sistema e invisibles para escáneres basados en nombres. Linux + Windows, open source (MIT). / Renames your processes to look like legit system services, invisible to name-based scanners.">
+<meta name="keywords" content="process-cloak, camuflaje de procesos, process cloaking, privacidad, privacy, anti-scanner, linux, windows, ciberseguridad, cybersecurity, open source">
+<meta name="author" content="686f6c61">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#f2efe6">
+<link rel="canonical" href="https://process-cloak.686f6c61.dev/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111'/%3E%3Ctext x='32' y='45' font-family='Arial Black,Arial' font-weight='900' font-size='34' fill='%23ff3d00' text-anchor='middle'%3EPC%3C/text%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23ffe600' stroke-width='4'/%3E%3C/svg%3E">
+
+<!-- Open Graph (Twitter/X, LinkedIn, Facebook, Telegram, Discord...) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="process-cloak">
+<meta property="og:url" content="https://process-cloak.686f6c61.dev/">
+<meta property="og:title" content="process-cloak — Tus procesos, con otro nombre">
+<meta property="og:description" content="Renombra tus procesos para que parezcan servicios legítimos del sistema. Invisible para escáneres basados en nombres. Linux + Windows, open source (MIT). / Your processes, under another name. Invisible to scanners.">
+<meta property="og:image" content="https://process-cloak.686f6c61.dev/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="process-cloak: tus procesos, con otro nombre. Invisibles para escáneres.">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="process-cloak — Your processes, under another name">
+<meta name="twitter:description" content="Camufla tus procesos como servicios legítimos del sistema. Invisible para escáneres basados en nombres. Linux + Windows, open source (MIT).">
+<meta name="twitter:image" content="https://process-cloak.686f6c61.dev/og-image.png">
+<meta name="twitter:image:alt" content="process-cloak: your processes, under another name. Invisible to scanners.">
+
+<!-- Datos estructurados -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "process-cloak",
+  "url": "https://process-cloak.686f6c61.dev/",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": ["Linux", "Windows"],
+  "softwareVersion": "0.1.1",
+  "license": "https://opensource.org/licenses/MIT",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  "description": "Herramienta defensiva que camufla procesos renombrándolos como servicios legítimos del sistema. Defensive tool that cloaks processes by renaming them as legit system services.",
+  "codeRepository": "https://github.com/686f6c61/process-cloak",
+  "inLanguage": ["es", "en"]
+}
+</script>
+<style>
+  :root {
+    --paper: #f2efe6;
+    --ink: #111111;
+    --red: #ff3d00;
+    --blue: #2b00ff;
+    --yellow: #ffe600;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Courier New", Courier, monospace;
+    overflow-x: hidden;
+  }
+  h1, h2, .display {
+    font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.03em;
+    line-height: 0.9;
+  }
+
+  /* ---------- header ---------- */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: stretch;
+    background: var(--ink); color: var(--paper);
+    border-bottom: 4px solid var(--ink);
+  }
+  header .logo {
+    font-family: "Arial Black", Arial, sans-serif;
+    font-weight: 900; text-transform: uppercase;
+    padding: 14px 20px; font-size: 18px;
+    background: var(--red); color: var(--ink);
+  }
+  nav { display: flex; align-items: stretch; }
+  nav a, nav button {
+    display: flex; align-items: center;
+    padding: 0 18px;
+    color: var(--paper); text-decoration: none;
+    font-family: "Courier New", monospace; font-weight: bold; font-size: 14px;
+    text-transform: uppercase;
+    background: transparent; border: none; border-left: 2px solid var(--paper);
+    cursor: pointer;
+  }
+  nav a:hover, nav button:hover { background: var(--yellow); color: var(--ink); }
+  #lang-toggle { background: var(--blue); color: var(--paper); }
+  #lang-toggle:hover { background: var(--yellow); color: var(--ink); }
+
+  /* ---------- marquee ---------- */
+  .marquee {
+    background: var(--yellow);
+    border-bottom: 4px solid var(--ink);
+    overflow: hidden; white-space: nowrap;
+    padding: 8px 0;
+  }
+  .marquee span {
+    display: inline-block;
+    font-weight: bold; text-transform: uppercase; font-size: 14px;
+    animation: scroll 22s linear infinite;
+  }
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ---------- hero ---------- */
+  .hero {
+    padding: 60px 20px 80px;
+    border-bottom: 4px solid var(--ink);
+    position: relative;
+    background:
+      repeating-linear-gradient(0deg, transparent 0 39px, rgba(17,17,17,.08) 39px 40px),
+      var(--paper);
+  }
+  .hero h1 {
+    font-size: clamp(48px, 11vw, 150px);
+  }
+  .hero h1 .stroke {
+    color: transparent;
+    -webkit-text-stroke: 3px var(--ink);
+  }
+  .hero h1 .fill-red { color: var(--red); }
+  .hero .tagline {
+    margin-top: 24px;
+    display: inline-block;
+    background: var(--ink); color: var(--paper);
+    padding: 10px 16px;
+    font-weight: bold; font-size: clamp(14px, 2.4vw, 22px);
+    text-transform: uppercase;
+    transform: rotate(-1.5deg);
+    box-shadow: 8px 8px 0 var(--blue);
+  }
+  .sticker {
+    position: absolute;
+    font-family: "Arial Black", Arial, sans-serif;
+    font-weight: 900; text-transform: uppercase;
+    border: 3px solid var(--ink);
+    padding: 8px 14px;
+    box-shadow: 6px 6px 0 var(--ink);
+    font-size: clamp(12px, 1.8vw, 18px);
+  }
+  .sticker.s1 { top: 30px; right: 6%; background: var(--blue); color: var(--paper); transform: rotate(6deg); }
+  .sticker.s2 { bottom: 40px; right: 14%; background: var(--red); color: var(--ink); transform: rotate(-4deg); }
+
+  /* ---------- sections ---------- */
+  section { border-bottom: 4px solid var(--ink); padding: 60px 20px; }
+  section h2 {
+    font-size: clamp(30px, 5.5vw, 64px);
+    margin-bottom: 30px;
+    display: inline-block;
+    background: var(--paper);
+    border: 4px solid var(--ink);
+    padding: 8px 18px;
+    box-shadow: 10px 10px 0 var(--red);
+  }
+  section:nth-of-type(even) h2 { box-shadow: 10px 10px 0 var(--blue); }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  .lead { font-size: clamp(16px, 2.2vw, 21px); font-weight: bold; max-width: 60ch; }
+
+  pre {
+    background: var(--ink); color: var(--yellow);
+    border: 4px solid var(--ink);
+    box-shadow: 10px 10px 0 var(--red);
+    padding: 20px;
+    margin-top: 30px;
+    overflow-x: auto;
+    font-size: clamp(12px, 1.7vw, 16px);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 0;
+    margin-top: 30px;
+    border: 4px solid var(--ink);
+    background: var(--ink);
+  }
+  .cell {
+    background: var(--paper);
+    padding: 22px;
+    border: 2px solid var(--ink);
+  }
+  .cell:nth-child(3n+1) { background: var(--yellow); }
+  .cell:nth-child(3n+2) { background: var(--paper); }
+  .cell:nth-child(3n)   { background: #ffdcd0; }
+  .cell h3 {
+    font-family: "Arial Black", Arial, sans-serif;
+    text-transform: uppercase;
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+  .cell p { font-size: 14px; font-weight: bold; }
+
+  .steps { counter-reset: step; margin-top: 30px; }
+  .step {
+    display: flex; align-items: baseline; gap: 18px;
+    border: 4px solid var(--ink);
+    background: var(--paper);
+    padding: 16px 20px;
+    margin-bottom: 14px;
+    box-shadow: 8px 8px 0 var(--ink);
+  }
+  .step::before {
+    counter-increment: step;
+    content: counter(step);
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: 34px;
+    background: var(--red);
+    border: 3px solid var(--ink);
+    padding: 2px 12px;
+    flex-shrink: 0;
+  }
+  .step p { font-weight: bold; font-size: 15px; }
+
+  .warn {
+    margin-top: 30px;
+    border: 4px dashed var(--red);
+    padding: 20px;
+    font-weight: bold;
+    background: repeating-linear-gradient(-45deg, transparent 0 18px, rgba(255,61,0,.08) 18px 36px);
+  }
+
+  /* ---------- CTA ---------- */
+  .cta { text-align: center; background: var(--blue); color: var(--paper); }
+  .cta h2 { background: var(--paper); color: var(--ink); }
+  .cta p { max-width: 55ch; margin: 0 auto 34px; font-weight: bold; font-size: 17px; }
+  .btn {
+    display: inline-block;
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: clamp(18px, 3vw, 28px);
+    text-transform: uppercase;
+    background: var(--yellow); color: var(--ink);
+    border: 4px solid var(--ink);
+    padding: 18px 36px;
+    text-decoration: none;
+    box-shadow: 12px 12px 0 var(--ink);
+    transition: transform .08s, box-shadow .08s;
+  }
+  .btn:hover { transform: translate(6px, 6px); box-shadow: 6px 6px 0 var(--ink); }
+  .btn:active { transform: translate(12px, 12px); box-shadow: 0 0 0 var(--ink); }
+
+  footer {
+    padding: 24px 20px;
+    font-weight: bold; font-size: 13px;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    background: var(--ink); color: var(--paper);
+  }
+  footer a { color: var(--yellow); }
+
+  body:not(.en) [lang="en"] { display: none !important; }
+  body.en [lang="es"] { display: none !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">process-cloak</div>
+  <nav>
+    <a href="#problema" lang="es">Problema</a>
+    <a href="#problema" lang="en">Problem</a>
+    <a href="#como" lang="es">Cómo funciona</a>
+    <a href="#como" lang="en">How it works</a>
+    <a href="#limites" lang="es">Límites</a>
+    <a href="#limites" lang="en">Limits</a>
+    <button id="lang-toggle" type="button">EN / ES</button>
+  </nav>
+</header>
+
+<div class="marquee">
+  <span>
+    ★ firefox → xdg_session_b4d9 ★ chrome.exe → RuntimeBroker_a3f2.exe ★ 164 apps ★ 17 categorías ★ linux + windows ★ open source (mit) ★ firefox → xdg_session_b4d9 ★ chrome.exe → RuntimeBroker_a3f2.exe ★ 164 apps ★ 17 categorías ★ linux + windows ★ open source (mit) ★&nbsp;
+  </span>
+</div>
+
+<div class="hero">
+  <div class="sticker s1">v0.1.1</div>
+  <div class="sticker s2" lang="es">anti-escáner</div>
+  <div class="sticker s2" lang="en">anti-scanner</div>
+  <h1>
+    <span class="fill-red">process</span><br>
+    <span class="stroke">cloak</span>
+  </h1>
+  <div class="tagline" lang="es">Tus procesos, con otro nombre. Invisibles para escáneres.</div>
+  <div class="tagline" lang="en">Your processes, under another name. Invisible to scanners.</div>
+</div>
+
+<section id="problema">
+  <div class="wrap">
+    <h2 lang="es">■ El problema</h2>
+    <h2 lang="en">■ The problem</h2>
+    <p class="lead" lang="es">
+      Cierto software lista los procesos activos de tu equipo y compara cada nombre
+      contra una lista negra: tu navegador, tu editor, tus herramientas de seguridad,
+      tu control remoto, si estás en una máquina virtual. No calcula hashes, no verifica
+      firmas, no analiza memoria. Solo compara cadenas de texto.
+    </p>
+    <p class="lead" lang="en">
+      Some software lists the active processes on your machine and matches every name
+      against a blacklist: your browser, your editor, your security tools, your remote
+      desktop, whether you run inside a VM. It computes no hashes, verifies no
+      signatures, inspects no memory. It just compares text strings.
+    </p>
+    <pre lang="es">// así te detectan
+const banned = bannedPrograms.map(n =&gt; n.toLowerCase());
+processes.forEach(p =&gt; {
+  if (banned.includes(p.name.toLowerCase())) {
+    // DETECTADO
+  }
+});</pre>
+    <pre lang="en">// this is how they spot you
+const banned = bannedPrograms.map(n =&gt; n.toLowerCase());
+processes.forEach(p =&gt; {
+  if (banned.includes(p.name.toLowerCase())) {
+    // DETECTED
+  }
+});</pre>
+  </div>
+</section>
+
+<section id="solucion">
+  <div class="wrap">
+    <h2 lang="es">■ La solución</h2>
+    <h2 lang="en">■ The solution</h2>
+    <p class="lead" lang="es">
+      process-cloak renombra tus procesos para que parezcan servicios legítimos
+      del sistema operativo. El programa sigue funcionando igual, pero su nombre
+      real desaparece de cualquier escaneo basado en nombres.
+    </p>
+    <p class="lead" lang="en">
+      process-cloak renames your processes so they look like legitimate operating
+      system services. The program keeps working exactly the same, but its real
+      name disappears from any name-based scan.
+    </p>
+    <div class="grid">
+      <div class="cell">
+        <h3 lang="es">Escaneo automático</h3>
+        <h3 lang="en">Automatic scan</h3>
+        <p lang="es">Cruza tus procesos activos con una base de datos de 164 aplicaciones en 17 categorías y te dice cuáles son detectables.</p>
+        <p lang="en">Cross-checks your running processes against a database of 164 applications in 17 categories and tells you which ones are exposed.</p>
+      </div>
+      <div class="cell">
+        <h3 lang="es">Nombres creíbles</h3>
+        <h3 lang="en">Believable names</h3>
+        <p lang="es">Nada de cadenas aleatorias: sys_worker_a3f2, RuntimeBroker_7c1e.exe... generados a partir de servicios reales del sistema.</p>
+        <p lang="en">No random gibberish: sys_worker_a3f2, RuntimeBroker_7c1e.exe... generated from real system service names.</p>
+      </div>
+      <div class="cell">
+        <h3 lang="es">Linux + Windows</h3>
+        <h3 lang="en">Linux + Windows</h3>
+        <p lang="es">Bash + whiptail en Linux (método espejo con hardlinks) y PowerShell en Windows (copia del .exe). Sin dependencias raras.</p>
+        <p lang="en">Bash + whiptail on Linux (mirror method with hardlinks) and PowerShell on Windows (exe copy). No weird dependencies.</p>
+      </div>
+      <div class="cell">
+        <h3 lang="es">Reversible</h3>
+        <h3 lang="en">Reversible</h3>
+        <p lang="es">Restaura los nombres originales cuando quieras, conservando argumentos y directorio de trabajo. Sin dejar rastro.</p>
+        <p lang="en">Restore original names anytime, keeping arguments and working directory. No traces left behind.</p>
+      </div>
+      <div class="cell">
+        <h3 lang="es">Snap / UWP aware</h3>
+        <h3 lang="en">Snap / UWP aware</h3>
+        <p lang="es">Detecta lo que no se puede camuflar (snaps en Linux, apps de Microsoft Store) y te avisa en vez de fallar en silencio.</p>
+        <p lang="en">Detects what cannot be cloaked (Linux snaps, Microsoft Store apps) and warns you instead of failing silently.</p>
+      </div>
+      <div class="cell">
+        <h3 lang="es">Sin rootkits</h3>
+        <h3 lang="en">No rootkits</h3>
+        <p lang="es">No inyecta código ni toca memoria ajena. Equivale a renombrar un fichero y lanzarlo. Verificable en 2 minutos con ps o tasklist.</p>
+        <p lang="en">No code injection, no foreign memory tampering. Equivalent to renaming a file and launching it. Verifiable in 2 minutes with ps or tasklist.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="como">
+  <div class="wrap">
+    <h2 lang="es">■ Cómo funciona</h2>
+    <h2 lang="en">■ How it works</h2>
+    <div class="steps">
+      <div class="step"><p lang="es">Localiza el binario real del programa (p. ej. /usr/lib/firefox/firefox).</p><p lang="en">Locates the real program binary (e.g. /usr/lib/firefox/firefox).</p></div>
+      <div class="step"><p lang="es">Crea un directorio espejo con symlinks a las librerías y un hardlink/copia del binario con nombre falso.</p><p lang="en">Creates a mirror directory with symlinks to the libraries and a hardlink/copy of the binary under a fake name.</p></div>
+      <div class="step"><p lang="es">Cierra el proceso original y lanza la copia conservando sus argumentos y su directorio de trabajo.</p><p lang="en">Closes the original process and launches the copy, preserving its arguments and working directory.</p></div>
+      <div class="step"><p lang="es">/proc/PID/comm —lo que leen los escáneres— muestra el nombre falso. Al terminar, restauras todo con un clic.</p><p lang="en">/proc/PID/comm —what scanners read— shows the fake name. When you're done, restore everything with one click.</p></div>
+    </div>
+    <pre lang="es">$ ps -eo pid,comm | grep -i firefox
+(nada)
+$ ps -eo pid,comm | grep xdg_session
+5678 xdg_session_b4d9</pre>
+    <pre lang="en">$ ps -eo pid,comm | grep -i firefox
+(nothing)
+$ ps -eo pid,comm | grep xdg_session
+5678 xdg_session_b4d9</pre>
+  </div>
+</section>
+
+<section id="limites">
+  <div class="wrap">
+    <h2 lang="es">■ Lo que NO oculta</h2>
+    <h2 lang="en">■ What it does NOT hide</h2>
+    <p class="lead" lang="es">
+      Esta herramienta es honesta sobre sus límites. Sigue siendo visible para
+      cualquiera que mire más allá del nombre:
+    </p>
+    <p class="lead" lang="en">
+      This tool is honest about its limits. You remain visible to anyone who
+      looks past the name:
+    </p>
+    <div class="grid">
+      <div class="cell"><h3>Hash</h3><p lang="es">El contenido del binario es idéntico al original.</p><p lang="en">The binary content is identical to the original.</p></div>
+      <div class="cell"><h3 lang="es">Red</h3><h3 lang="en">Network</h3><p lang="es">Puertos y conexiones conocidas delatan al proceso.</p><p lang="en">Known ports and connections give the process away.</p></div>
+      <div class="cell"><h3 lang="es">Memoria</h3><h3 lang="en">Memory</h3><p lang="es">Un análisis de RAM sigue viendo las cadenas originales.</p><p lang="en">A RAM analysis still sees the original strings.</p></div>
+      <div class="cell"><h3>/proc/PID/exe</h3><p lang="es">Con root se puede ver el binario real en Linux.</p><p lang="en">With root, the real binary is visible on Linux.</p></div>
+    </div>
+    <div class="warn" lang="es">
+      ⚠ El camuflaje no sobrevive a un reinicio. Las apps snap (Linux) y UWP (Windows)
+      no se pueden camuflar. Los procesos hijos pueden mantener el nombre original.
+    </div>
+    <div class="warn" lang="en">
+      ⚠ Cloaking does not survive a reboot. Snap apps (Linux) and UWP apps (Windows)
+      cannot be cloaked. Child processes may keep the original name.
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2 lang="es">■ Pruébalo</h2>
+    <h2 lang="en">■ Try it</h2>
+    <p lang="es">Código abierto bajo licencia MIT. Un script para Linux, un script para Windows. Clona, ejecuta, verifica.</p>
+    <p lang="en">Open source under the MIT license. One script for Linux, one script for Windows. Clone, run, verify.</p>
+    <a class="btn" href="https://github.com/686f6c61/process-cloak">github.com/686f6c61/process-cloak</a>
+  </div>
+</section>
+
+<footer>
+  <span>process-cloak v0.1.1 — MIT</span>
+  <span lang="es">herramienta defensiva de ciberseguridad</span>
+  <span lang="en">defensive cybersecurity tool</span>
+  <a href="https://github.com/686f6c61/process-cloak">source</a>
+</footer>
+
+<script>
+  var btn = document.getElementById('lang-toggle');
+  // idioma inicial: el del navegador
+  if ((navigator.language || 'es').toLowerCase().indexOf('es') === 0) {
+    document.body.classList.remove('en');
+  } else {
+    document.body.classList.add('en');
+  }
+  btn.addEventListener('click', function () {
+    document.body.classList.toggle('en');
+    document.documentElement.lang = document.body.classList.contains('en') ? 'en' : 'es';
+  });
+</script>
+
+</body>
+</html>
