@@ -33,6 +33,10 @@ check_deps() {
     local missing=()
     command -v jq &>/dev/null    || missing+=("jq")
     command -v whiptail &>/dev/null || missing+=("whiptail")
+    command -v file &>/dev/null  || missing+=("file")
+    command -v xxd &>/dev/null   || missing+=("xxd")
+    command -v shuf &>/dev/null  || missing+=("shuf")
+    command -v pgrep &>/dev/null || missing+=("pgrep")
 
     if [ ${#missing[@]} -gt 0 ]; then
         echo "[!] Faltan dependencias: ${missing[*]}"
@@ -45,7 +49,20 @@ check_deps() {
 
 init_dirs() {
     mkdir -p "$BIN_DIR"
+    if [ -f "$STATE_FILE" ] && ! jq empty "$STATE_FILE" 2>/dev/null; then
+        # Estado corrupto: guardarlo aparte y recrearlo vacío
+        mv "$STATE_FILE" "$STATE_FILE.corrupt.$(date +%s)"
+        echo '[]' > "$STATE_FILE"
+    fi
     [ ! -f "$STATE_FILE" ] && echo '[]' > "$STATE_FILE"
+}
+
+# Guardar estado de forma atómica (temp + mv dentro de $CLOAK_DIR)
+save_state() {
+    local tmp
+    tmp=$(mktemp "$CLOAK_DIR/.cloak-state.XXXXXX") || return 1
+    cat > "$tmp"
+    mv "$tmp" "$STATE_FILE"
 }
 
 # Limpiar entradas de estado cuyos procesos ya no existen
@@ -56,12 +73,20 @@ cleanup_stale() {
 
     local stale=()
     for i in $(seq 0 $((count - 1))); do
-        local pid
+        local pid fake
         pid=$(jq -r ".[$i].new_pid" "$STATE_FILE")
+        fake=$(jq -r ".[$i].fake_name" "$STATE_FILE")
+        local short_fake="${fake:0:15}"
+        local is_stale=0
         if ! kill -0 "$pid" 2>/dev/null; then
+            # El proceso ya no existe
+            is_stale=1
+        elif [ "$(cat /proc/$pid/comm 2>/dev/null)" != "$short_fake" ]; then
+            # PID vivo pero reutilizado por otro proceso
+            is_stale=1
+        fi
+        if [ "$is_stale" -eq 1 ]; then
             stale+=("$i")
-            local fake
-            fake=$(jq -r ".[$i].fake_name" "$STATE_FILE")
             rm -rf "$CLOAK_DIR/lib/$fake" 2>/dev/null
             rm -f "$BIN_DIR/$fake" 2>/dev/null
         fi
@@ -71,7 +96,7 @@ cleanup_stale() {
     for i in $(printf '%s\n' "${stale[@]}" | sort -rn); do
         local tmp
         tmp=$(jq "del(.[$i])" "$STATE_FILE")
-        echo "$tmp" > "$STATE_FILE"
+        echo "$tmp" | save_state
     done
 }
 
@@ -106,7 +131,7 @@ find_binary() {
     [ -n "$path" ] && echo "$path" && return 0
 
     # Intento 2: aliases conocidos
-    local aliases="${BIN_ALIASES[$proc_name]}"
+    local aliases="${BIN_ALIASES[$proc_name]:-}"
     if [ -n "$aliases" ]; then
         for alias in $aliases; do
             path=$(which "$alias" 2>/dev/null)
@@ -343,6 +368,17 @@ cloak_process() {
         return 2  # No se encontró ELF no-snap (probablemente solo snap)
     fi
 
+    # Verificar que el PID sigue siendo el proceso esperado (evitar PID reuse)
+    if [ "$(cat /proc/$pid/comm 2>/dev/null)" != "${comm:0:15}" ]; then
+        return 1
+    fi
+
+    # Capturar argv y cwd originales ANTES de matar el proceso
+    local orig_args=()
+    mapfile -d '' orig_args < "/proc/$pid/cmdline" 2>/dev/null
+    local orig_cwd
+    orig_cwd=$(readlink "/proc/$pid/cwd" 2>/dev/null)
+
     local cloak_bin=""
     local method="mirror"
 
@@ -352,27 +388,27 @@ cloak_process() {
     local fake_dir="$CLOAK_DIR/lib/$fake_name"
     mkdir -p "$fake_dir"
 
-    # Symlinks de todo el contenido del directorio del binario
-    for f in "$bin_dir"/*; do
-        local base
-        base=$(basename "$f")
-        local real_bin_name
-        real_bin_name=$(basename "$bin_path")
-        if [ "$base" = "$real_bin_name" ]; then
-            # El binario: hardlink (si mismo FS) o copia
-            if ln "$f" "$fake_dir/$fake_name" 2>/dev/null; then
-                : # hardlink OK
-            elif sudo ln "$f" "$fake_dir/$fake_name" 2>/dev/null; then
-                : # hardlink con sudo OK
-            else
-                cp "$f" "$fake_dir/$fake_name" 2>/dev/null
-            fi
-            chmod +x "$fake_dir/$fake_name" 2>/dev/null
-        else
-            # Todo lo demás: symlink
+    local real_bin_name
+    real_bin_name=$(basename "$bin_path")
+
+    # El binario: hardlink (si mismo FS) o copia
+    if ! ln "$bin_path" "$fake_dir/$fake_name" 2>/dev/null; then
+        cp "$bin_path" "$fake_dir/$fake_name" 2>/dev/null
+    fi
+    chmod +x "$fake_dir/$fake_name" 2>/dev/null
+
+    # Symlinks del resto del directorio solo si tiene 300 entradas o menos
+    # (evita crear espejos de directorios enormes como /usr/bin)
+    local entry_count
+    entry_count=$(ls -A1 "$bin_dir" 2>/dev/null | wc -l)
+    if [ "$entry_count" -le 300 ]; then
+        for f in "$bin_dir"/*; do
+            local base
+            base=$(basename "$f")
+            [ "$base" = "$real_bin_name" ] && continue
             ln -sf "$f" "$fake_dir/$base" 2>/dev/null
-        fi
-    done
+        done
+    fi
 
     cloak_bin="$fake_dir/$fake_name"
 
@@ -386,8 +422,14 @@ cloak_process() {
     sleep 1
     kill -0 "$pid" 2>/dev/null && kill -9 "$pid" 2>/dev/null && sleep 1
 
-    # Lanzar versión camuflada
-    nohup "$cloak_bin" &>/dev/null &
+    # Lanzar versión camuflada con los argumentos y cwd originales
+    if [ ${#orig_args[@]} -gt 0 ] && [ -n "$orig_cwd" ] && [ -r "$orig_cwd" ]; then
+        ( cd "$orig_cwd" 2>/dev/null && exec nohup "$cloak_bin" "${orig_args[@]:1}" &>/dev/null ) &
+    elif [ ${#orig_args[@]} -gt 0 ]; then
+        nohup "$cloak_bin" "${orig_args[@]:1}" &>/dev/null &
+    else
+        nohup "$cloak_bin" &>/dev/null &
+    fi
     local launch_pid=$!
     sleep 2
 
@@ -401,13 +443,25 @@ cloak_process() {
 
     # Verificar que está vivo
     if ! kill -0 "$new_pid" 2>/dev/null; then
+        # Relanzar el binario original para no dejar al usuario sin su app
+        if [ ${#orig_args[@]} -gt 0 ] && [ -n "$orig_cwd" ] && [ -r "$orig_cwd" ]; then
+            ( cd "$orig_cwd" 2>/dev/null && exec nohup "$bin_path" "${orig_args[@]:1}" &>/dev/null ) &
+        elif [ ${#orig_args[@]} -gt 0 ]; then
+            nohup "$bin_path" "${orig_args[@]:1}" &>/dev/null &
+        else
+            nohup "$bin_path" &>/dev/null &
+        fi
         rm -rf "$fake_dir" 2>/dev/null
         return 1
     fi
 
-    # Guardar estado
+    # Guardar estado (incluye los argumentos originales para la restauración)
     local ts
     ts=$(date '+%Y-%m-%d %H:%M:%S')
+    local args_json="[]"
+    if [ ${#orig_args[@]} -gt 1 ]; then
+        args_json=$(printf '%s\n' "${orig_args[@]:1}" | jq -R . | jq -cs .)
+    fi
     local state
     state=$(cat "$STATE_FILE")
     state=$(echo "$state" | jq \
@@ -420,6 +474,7 @@ cloak_process() {
         --arg pr "$program" \
         --arg ca "$category" \
         --arg ts "$ts" \
+        --argjson ar "$args_json" \
         '. + [{
             original_comm: $oc,
             fake_name: $fn,
@@ -429,9 +484,10 @@ cloak_process() {
             method: $mt,
             program: $pr,
             category: $ca,
-            timestamp: $ts
+            timestamp: $ts,
+            args: $ar
         }]')
-    echo "$state" > "$STATE_FILE"
+    echo "$state" | save_state
     return 0
 }
 
@@ -450,8 +506,8 @@ restore_process() {
     bin_path=$(echo "$entry"  | jq -r '.bin_path')
     orig_comm=$(echo "$entry" | jq -r '.original_comm')
 
-    # Matar proceso camuflado
-    if kill -0 "$new_pid" 2>/dev/null; then
+    # Matar proceso camuflado (solo si el PID no fue reutilizado por otro proceso)
+    if kill -0 "$new_pid" 2>/dev/null && [ "$(cat /proc/$new_pid/comm 2>/dev/null)" = "${fake_name:0:15}" ]; then
         kill "$new_pid" 2>/dev/null
         sleep 1
         kill -0 "$new_pid" 2>/dev/null && kill -9 "$new_pid" 2>/dev/null && sleep 1
@@ -461,16 +517,18 @@ restore_process() {
     rm -rf "$CLOAK_DIR/lib/$fake_name" 2>/dev/null
     rm -f "$BIN_DIR/$fake_name" 2>/dev/null
 
-    # Relanzar con nombre original
+    # Relanzar con nombre original y sus argumentos (si se guardaron)
     if [ -f "$bin_path" ]; then
-        nohup "$bin_path" &>/dev/null &
+        local -a rest_args=()
+        mapfile -t rest_args < <(echo "$entry" | jq -r '.args[]? // empty' 2>/dev/null)
+        nohup "$bin_path" "${rest_args[@]}" &>/dev/null &
         disown 2>/dev/null
     fi
 
     # Borrar del estado
     local state
     state=$(jq "del(.[$index])" "$STATE_FILE")
-    echo "$state" > "$STATE_FILE"
+    echo "$state" | save_state
     return 0
 }
 
@@ -514,6 +572,8 @@ menu_scan_cloak() {
         msg+="\nNota: los procesos [snap] no se pueden camuflar.\n"
         msg+="Instala la versión .deb para poder camuflarlos.\n"
     fi
+    msg+="\nAviso: las apps seleccionadas se cerrarán y se relanzarán.\n"
+    msg+="Guarda tu trabajo antes de continuar.\n"
     msg+="\n¿Qué deseas hacer?"
 
     local choice
@@ -812,24 +872,27 @@ menu_catalog() {
     local fake_dir="$CLOAK_DIR/lib/$fake_name"
     mkdir -p "$fake_dir"
 
-    for f in "$bin_dir"/*; do
-        local base
-        base=$(basename "$f")
-        local real_bin_name
-        real_bin_name=$(basename "$bin_path")
-        if [ "$base" = "$real_bin_name" ]; then
-            if ln "$f" "$fake_dir/$fake_name" 2>/dev/null; then
-                : # hardlink OK
-            elif sudo ln "$f" "$fake_dir/$fake_name" 2>/dev/null; then
-                : # hardlink con sudo OK
-            else
-                cp "$f" "$fake_dir/$fake_name" 2>/dev/null
-            fi
-            chmod +x "$fake_dir/$fake_name" 2>/dev/null
-        else
+    local real_bin_name
+    real_bin_name=$(basename "$bin_path")
+
+    # El binario: hardlink (si mismo FS) o copia
+    if ! ln "$bin_path" "$fake_dir/$fake_name" 2>/dev/null; then
+        cp "$bin_path" "$fake_dir/$fake_name" 2>/dev/null
+    fi
+    chmod +x "$fake_dir/$fake_name" 2>/dev/null
+
+    # Symlinks del resto del directorio solo si tiene 300 entradas o menos
+    # (evita crear espejos de directorios enormes como /usr/bin)
+    local entry_count
+    entry_count=$(ls -A1 "$bin_dir" 2>/dev/null | wc -l)
+    if [ "$entry_count" -le 300 ]; then
+        for f in "$bin_dir"/*; do
+            local base
+            base=$(basename "$f")
+            [ "$base" = "$real_bin_name" ] && continue
             ln -sf "$f" "$fake_dir/$base" 2>/dev/null
-        fi
-    done
+        done
+    fi
 
     local cloak_bin="$fake_dir/$fake_name"
     local method="mirror"
@@ -847,8 +910,8 @@ menu_catalog() {
     sleep 2
 
     local new_pid
-    new_pid=$(pgrep -x "$fake_name" 2>/dev/null | head -1)
-    [ -z "$new_pid" ] && new_pid=$(pgrep -f "$BIN_DIR/$fake_name" 2>/dev/null | head -1)
+    new_pid=$(pgrep -x "${fake_name:0:15}" 2>/dev/null | head -1)
+    [ -z "$new_pid" ] && new_pid=$(pgrep -f "$CLOAK_DIR/lib/$fake_name/$fake_name" 2>/dev/null | head -1)
     [ -z "$new_pid" ] && new_pid="$launch_pid"
 
     if kill -0 "$new_pid" 2>/dev/null; then
@@ -878,7 +941,7 @@ menu_catalog() {
                 category: $ca,
                 timestamp: $ts
             }]')
-        echo "$state" > "$STATE_FILE"
+        echo "$state" | save_state
 
         wt_msg "process-cloak v$VERSION" \
             "$prog_name lanzado como $fake_name\nPID: $new_pid\n\nPara restaurar, ejecuta de nuevo este script."

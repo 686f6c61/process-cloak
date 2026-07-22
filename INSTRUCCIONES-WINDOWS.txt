@@ -10,7 +10,7 @@ Qué hace
 --------
 
 Escanea los procesos activos del sistema, los cruza con una base de
-datos de 165 aplicaciones conocidas (navegadores, editores, mensajería,
+datos de 164 aplicaciones conocidas (navegadores, editores, mensajería,
 etc.) y permite camuflarlos con nombres que parecen servicios del
 sistema (svchost, RuntimeBroker, SearchProtocol, etc.).
 

@@ -10,7 +10,7 @@ Qué hace
 --------
 
 Escanea los procesos activos del sistema, los cruza con una base de
-datos de 165 aplicaciones conocidas (navegadores, editores, mensajería,
+datos de 164 aplicaciones conocidas (navegadores, editores, mensajería,
 etc.) y permite camuflarlos con nombres que parecen servicios del
 sistema (sys_worker, dbus_helper, pulse_worker, etc.).
 
@@ -23,18 +23,20 @@ Requisitos
   - Linux (Ubuntu, Debian, Fedora, Arch, etc.)
   - jq: procesador de JSON en línea de comandos
   - whiptail: menús interactivos en terminal (suele venir instalado)
+  - file, xxd, shuf y pgrep: vienen preinstalados en la mayoría
+    de distribuciones de escritorio
 
 Para instalar las dependencias en Ubuntu/Debian:
 
-    sudo apt install jq whiptail
+    sudo apt install jq whiptail file xxd coreutils procps
 
 En Fedora:
 
-    sudo dnf install jq newt
+    sudo dnf install jq newt file vim-common coreutils procps-ng
 
 En Arch:
 
-    sudo pacman -S jq libnewt
+    sudo pacman -S jq libnewt file xxd coreutils procps-ng
 
 
 Ficheros necesarios
@@ -165,8 +167,7 @@ Dónde se guardan los datos
 --------------------------
 
   ~/.process-cloak/
-    bin/                Binarios/wrappers camuflados (modo simple)
-    lib/<nombre>/       Directorios espejo (modo completo)
+    lib/<nombre>/       Directorios espejo con los binarios camuflados
     cloak-state.json    Estado actual de los procesos camuflados
 
 

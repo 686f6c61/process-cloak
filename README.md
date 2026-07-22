@@ -52,7 +52,7 @@ El escáner **no calcula hashes**, **no verifica firmas digitales**, **no analiz
 3. Crea symlinks a todas las librerías del programa original
 4. Crea un hardlink (o copia) del binario con el nombre falso
 5. Cierra el proceso original
-6. Lanza la copia desde el directorio espejo
+6. Lanza la copia desde el directorio espejo, conservando los argumentos y el directorio de trabajo originales
 
 El campo `comm` de `/proc/PID/comm` (que es lo que leen los escáneres) muestra el nombre falso. El programa funciona con normalidad porque las librerías apuntan a las originales.
 
@@ -159,6 +159,7 @@ El fichero `apps-db.json` contiene 164 programas organizados en 17 categorías:
 
 - **jq**: procesador de JSON (`sudo apt install jq`)
 - **whiptail**: menús interactivos en terminal (suele venir instalado)
+- **file**, **xxd**, **shuf**, **pgrep**: vienen preinstalados en la mayoría de distribuciones de escritorio (`sudo apt install file xxd coreutils procps`)
 
 ### Windows
 
@@ -264,7 +265,7 @@ process-cloak/
   process-cloak.sh          Script principal Linux (bash + whiptail)
   process-cloak.ps1         Script principal Windows (PowerShell)
   apps-db.json              Base de datos de 164 aplicaciones en 17 categorías
-  fake-names.json           Pool de 75 nombres falsos realistas por SO
+  fake-names.json           Pool de 50 nombres falsos realistas (25 por SO)
   INSTRUCCIONES-LINUX.txt   Guía paso a paso para Linux
   INSTRUCCIONES-WINDOWS.txt Guía paso a paso para Windows
   README.md                 Esta documentación

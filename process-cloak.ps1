@@ -61,26 +61,37 @@ function Initialize-Directories {
 }
 
 function Get-StateData {
+    $raw = Get-Content $StateFile -Raw -Encoding UTF8
+    if ([string]::IsNullOrWhiteSpace($raw)) { return @() }
     try {
-        $raw = Get-Content $StateFile -Raw -Encoding UTF8
-        if ([string]::IsNullOrWhiteSpace($raw)) { return @() }
-        $data = $raw | ConvertFrom-Json
-        if ($null -eq $data) { return @() }
-        # ConvertFrom-Json devuelve un solo objeto si hay 1 entrada; forzar array
-        if ($data -isnot [array]) { return @($data) }
-        return $data
+        $data = $raw | ConvertFrom-Json -ErrorAction Stop
     } catch {
+        # JSON corrupto: conservar copia para diagnostico en vez de
+        # devolver un estado vacio que huerfanice los procesos camuflados
+        $corruptFile = "$StateFile.corrupt.$(Get-Date -Format 'yyyyMMddHHmmss')"
+        try {
+            Move-Item -Path $StateFile -Destination $corruptFile -Force
+            Write-Host "[!] El archivo de estado estaba corrupto; se guardo como $corruptFile" -ForegroundColor Red
+        } catch {}
         return @()
     }
+    if ($null -eq $data) { return @() }
+    # ConvertFrom-Json devuelve un solo objeto si hay 1 entrada; forzar array
+    if ($data -isnot [array]) { return @($data) }
+    return $data
 }
 
 function Save-StateData {
     param([array]$State)
     if ($State.Count -eq 0) {
-        "[]" | Set-Content -Path $StateFile -Encoding UTF8
+        $json = "[]"
     } else {
-        $State | ConvertTo-Json -Depth 10 | Set-Content -Path $StateFile -Encoding UTF8
+        $json = $State | ConvertTo-Json -Depth 10
     }
+    # Escritura atomica: escribir en un temp del mismo directorio y mover
+    $tmpFile = "$StateFile.tmp"
+    $json | Set-Content -Path $tmpFile -Encoding UTF8
+    Move-Item -Path $tmpFile -Destination $StateFile -Force
 }
 
 function Get-ActiveCloakCount {
@@ -104,23 +115,36 @@ function Remove-StaleEntries {
         if ($stillRunning) {
             $alive += $entry
         } else {
-            # Limpiar el archivo copiado
-            $fakePath = Join-Path $CloakDir "$($entry.fake_name).exe"
-            if (Test-Path $fakePath) {
-                Remove-Item $fakePath -Force -ErrorAction SilentlyContinue
+            # Limpiar el archivo copiado (solo si el nombre es seguro para rutas)
+            if (Test-FakeName $entry.fake_name) {
+                $fakePath = Join-Path $CloakDir "$($entry.fake_name).exe"
+                if (Test-Path $fakePath) {
+                    Remove-Item $fakePath -Force -ErrorAction SilentlyContinue
+                }
             }
         }
     }
     Save-StateData -State $alive
 }
 
+# Validar que un nombre falso sea seguro para usar en rutas (anti path traversal)
+function Test-FakeName {
+    param([string]$Name)
+    return (-not [string]::IsNullOrEmpty($Name)) -and ($Name -match '^[A-Za-z0-9_.\-]+$')
+}
+
 # Generar nombre falso realista a partir de fake-names.json
 function New-FakeName {
     $fakeDb = Get-Content $FakeNamesDB -Raw | ConvertFrom-Json
     $prefixes = $fakeDb.win32.prefixes
-    $prefix = $prefixes | Get-Random
-    $suffix = -join ((1..4) | ForEach-Object { '{0:x}' -f (Get-Random -Maximum 16) })
-    return "${prefix}_${suffix}"
+    # Reintentar hasta obtener un nombre valido para usar en rutas
+    for ($i = 0; $i -lt 10; $i++) {
+        $prefix = $prefixes | Get-Random
+        $suffix = -join ((1..4) | ForEach-Object { '{0:x}' -f (Get-Random -Maximum 16) })
+        $name = "${prefix}_${suffix}"
+        if (Test-FakeName $name) { return $name }
+    }
+    throw "No se pudo generar un nombre falso valido"
 }
 
 # ============================================================
@@ -242,14 +266,6 @@ function Find-ExePath {
         } catch {}
     }
 
-    # Intento 3: usar where.exe (equivalente a which en Linux)
-    try {
-        $wherePath = & where.exe $ExeFileName 2>$null | Select-Object -First 1
-        if ($null -ne $wherePath -and (Test-Path $wherePath)) {
-            return $wherePath
-        }
-    } catch {}
-
     return $null
 }
 
@@ -359,6 +375,11 @@ function Invoke-CloakProcess {
         [switch]$KillOriginal
     )
 
+    # Validar el nombre falso antes de usarlo en rutas (anti path traversal)
+    if (-not (Test-FakeName $FakeName)) {
+        return @{ Success = $false; Error = "BAD_NAME"; Message = "Nombre falso invalido: $FakeName" }
+    }
+
     # Resolver ruta del .exe si no la tenemos
     if ([string]::IsNullOrEmpty($ExePath) -or -not (Test-Path $ExePath)) {
         $ExePath = Find-ExePath -ProcessName $ProcessName -ExeFileName $ExeName
@@ -388,15 +409,8 @@ desde la web oficial del programa.
         return @{ Success = $false; Error = "COPY_FAIL"; Message = $errMsg }
     }
 
-    # Matar proceso original si se solicita
-    if ($KillOriginal) {
-        try {
-            Stop-Process -Id $ProcessId -Force -ErrorAction SilentlyContinue
-            Start-Sleep -Seconds 1
-        } catch {}
-    }
-
-    # Obtener argumentos de linea de comandos del proceso original (si estaba en ejecucion)
+    # Obtener argumentos de linea de comandos del proceso original (si esta en ejecucion)
+    # ANTES de matarlo: despues de Stop-Process ya no se podria consultar
     $CmdArgs = @()
     if ($KillOriginal -and $ProcessId -gt 0) {
         try {
@@ -414,6 +428,36 @@ desde la web oficial del programa.
         } catch {}
     }
 
+    # Matar proceso original si se solicita
+    $originalKilled = $false
+    if ($KillOriginal) {
+        try {
+            Stop-Process -Id $ProcessId -Force -ErrorAction Stop
+            Start-Sleep -Seconds 1
+            $originalKilled = $true
+        } catch {
+            # Si no se pudo matar, abortar: borrar la copia y NO lanzarla (evita duplicados)
+            Remove-Item $fakeExe -Force -ErrorAction SilentlyContinue
+            return @{ Success = $false; Error = "KILL_FAIL"; Message = "No se pudo detener el proceso original: $($_.Exception.Message)" }
+        }
+    }
+
+    # Relanzar el exe original si el camuflaje falla despues de haberlo matado
+    $relaunchOriginal = {
+        if ($originalKilled -and -not [string]::IsNullOrEmpty($ExePath) -and (Test-Path $ExePath)) {
+            try {
+                $relInfo = New-Object System.Diagnostics.ProcessStartInfo
+                $relInfo.FileName = $ExePath
+                if ($CmdArgs.Count -gt 0) {
+                    $relInfo.Arguments = $CmdArgs -join " "
+                }
+                $relInfo.WorkingDirectory = Split-Path -Parent $ExePath
+                $relInfo.UseShellExecute = $true
+                [System.Diagnostics.Process]::Start($relInfo) | Out-Null
+            } catch {}
+        }
+    }
+
     # Lanzar version camuflada
     try {
         $processInfo = New-Object System.Diagnostics.ProcessStartInfo
@@ -421,19 +465,25 @@ desde la web oficial del programa.
         if ($CmdArgs.Count -gt 0) {
             $processInfo.Arguments = $CmdArgs -join " "
         }
+        $processInfo.WorkingDirectory = Split-Path -Parent $ExePath
         $processInfo.UseShellExecute = $true
         $processInfo.WindowStyle = [System.Diagnostics.ProcessWindowStyle]::Normal
         $newProc = [System.Diagnostics.Process]::Start($processInfo)
         Start-Sleep -Seconds 2
     } catch {
         Remove-Item $fakeExe -Force -ErrorAction SilentlyContinue
+        & $relaunchOriginal
         return @{ Success = $false; Error = "LAUNCH_FAIL"; Message = "No se pudo lanzar el proceso camuflado: $_" }
     }
 
     # Buscar el PID real (algunos procesos hacen fork)
     $newPid = $null
-    if ($null -ne $newProc -and -not $newProc.HasExited) {
-        $newPid = $newProc.Id
+    if ($null -ne $newProc) {
+        # Con UseShellExecute el objeto puede no tener handle y HasExited
+        # lanza InvalidOperationException: protegerlo para no morir a mitad
+        try {
+            if (-not $newProc.HasExited) { $newPid = $newProc.Id }
+        } catch {}
     }
 
     # Si el proceso hijo ya murio, buscar por nombre
@@ -478,10 +528,12 @@ Solucion:
         $check = Get-Process -Id $newPid -ErrorAction SilentlyContinue
         if ($null -eq $check) {
             Remove-Item $fakeExe -Force -ErrorAction SilentlyContinue
+            & $relaunchOriginal
             return @{ Success = $false; Error = "DEAD"; Message = "El proceso camuflado se cerro inmediatamente" }
         }
     } catch {
         Remove-Item $fakeExe -Force -ErrorAction SilentlyContinue
+        & $relaunchOriginal
         return @{ Success = $false; Error = "DEAD"; Message = "El proceso camuflado se cerro inmediatamente" }
     }
 
@@ -523,17 +575,38 @@ function Invoke-RestoreProcess {
     $fakeName = $entry.fake_name
     $binPath = $entry.bin_path
 
-    # Matar proceso camuflado
-    try {
-        $proc = Get-Process -Id $newPid -ErrorAction SilentlyContinue
-        if ($null -ne $proc) {
-            Stop-Process -Id $newPid -Force -ErrorAction SilentlyContinue
-            Start-Sleep -Seconds 1
+    # Validar el nombre falso antes de usarlo en rutas (anti path traversal)
+    if (-not (Test-FakeName $fakeName)) {
+        Write-Host "  [!] Nombre falso invalido en el estado: '$fakeName'" -ForegroundColor Red
+        return $false
+    }
+
+    $fakeExe = Join-Path $CloakDir "$fakeName.exe"
+
+    # Matar proceso camuflado, verificando antes que el PID sigue siendo
+    # la copia camuflada (evita matar un proceso inocente si Windows
+    # reutilizo el PID)
+    $proc = Get-Process -Id $newPid -ErrorAction SilentlyContinue
+    if ($null -ne $proc) {
+        $isCloakedCopy = $false
+        try {
+            if ($proc.Path -eq $fakeExe) { $isCloakedCopy = $true }
+        } catch {}
+        if ($isCloakedCopy) {
+            try {
+                Stop-Process -Id $newPid -Force -ErrorAction Stop
+                Start-Sleep -Seconds 1
+            } catch {
+                # Si no se puede matar, conservar la entrada de estado y
+                # NO relanzar el original (evita duplicados)
+                Write-Host "  [!] No se pudo detener el proceso camuflado (PID $newPid): $($_.Exception.Message)" -ForegroundColor Red
+                return $false
+            }
         }
-    } catch {}
+        # Si el PID no corresponde a la copia, no matar nada
+    }
 
     # Borrar la copia
-    $fakeExe = Join-Path $CloakDir "$fakeName.exe"
     if (Test-Path $fakeExe) {
         # Esperar un momento para que se libere el archivo
         Start-Sleep -Milliseconds 500
