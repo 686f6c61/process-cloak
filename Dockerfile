@@ -1,4 +1,4 @@
-FROM nginxinc/nginx-unprivileged:alpine
+FROM nginx/nginx-unprivileged:alpine
 COPY --chown=nginx:nginx index.html /usr/share/nginx/html/index.html
 COPY --chown=nginx:nginx og-image.png /usr/share/nginx/html/og-image.png
 COPY --chown=nginx:nginx nginx.conf /etc/nginx/conf.d/default.conf
